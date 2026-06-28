@@ -1,0 +1,575 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyPPUTIcf0kJwaAd7dko5nxH",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/aartisolunke8-glitch/Python_basic_project/blob/main/Q.2%20to%20Q.10%20program%20\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "1Y30Mbpk-qVA",
+        "outputId": "b16852b0-263c-4664-cd05-9fd4839fa19a"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter a String: Welcome \n",
+            "Length = 8\n",
+            "Reverse =  emocleW\n",
+            "Vowels = 3\n",
+            "W Positive = 0 Negative = -8\n",
+            "e Positive = 1 Negative = -7\n",
+            "l Positive = 2 Negative = -6\n",
+            "c Positive = 3 Negative = -5\n",
+            "o Positive = 4 Negative = -4\n",
+            "m Positive = 5 Negative = -3\n",
+            "e Positive = 6 Negative = -2\n",
+            "  Positive = 7 Negative = -1\n"
+          ]
+        }
+      ],
+      "source": [
+        "\n",
+        "def analyze_string(s):\n",
+        "\n",
+        "    if s == \"\":\n",
+        "        print(\"String is Empty\")\n",
+        "        return\n",
+        "\n",
+        "    print(\"Length =\", len(s))\n",
+        "    print(\"Reverse =\", s[::-1])\n",
+        "\n",
+        "    count = 0\n",
+        "\n",
+        "    for ch in s:\n",
+        "        if ch in \"aeiouAEIOU\":\n",
+        "            count = count + 1\n",
+        "\n",
+        "    print(\"Vowels =\", count)\n",
+        "\n",
+        "    for i in range(len(s)):\n",
+        "        print(s[i], \"Positive =\", i, \"Negative =\", i-len(s))\n",
+        "\n",
+        "\n",
+        "text = input(\"Enter a String: \")\n",
+        "analyze_string(text)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "\n",
+        "student = {}\n",
+        "\n",
+        "def add_student():\n",
+        "    n = int(input(\"Enter number of students: \"))\n",
+        "\n",
+        "    for i in range(n):\n",
+        "        name = input(\"Enter Name: \")\n",
+        "        marks = int(input(\"Enter Marks: \"))\n",
+        "        student[name] = marks\n",
+        "\n",
+        "def display():\n",
+        "    print(\"\\nStudent Records\")\n",
+        "    for name, marks in student.items():\n",
+        "        print(name, \":\", marks)\n",
+        "\n",
+        "def search():\n",
+        "    name = input(\"Enter student name: \")\n",
+        "\n",
+        "    if name in student:\n",
+        "        print(\"Marks =\", student[name])\n",
+        "    else:\n",
+        "        print(\"Student not found\")\n",
+        "\n",
+        "def highest():\n",
+        "    name = max(student, key=student.get)\n",
+        "    print(\"Highest Marks Student:\", name)\n",
+        "    print(\"Marks:\", student[name])\n",
+        "\n",
+        "add_student()\n",
+        "display()\n",
+        "search()\n",
+        "highest()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "_IhhsdlIYRdy",
+        "outputId": "752aca56-c1d9-4ecb-c0a5-890398b5c5b1"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter number of students: 3\n",
+            "Enter Name: Aarti\n",
+            "Enter Marks: 40\n",
+            "Enter Name: Pooja\n",
+            "Enter Marks: 50\n",
+            "Enter Name: Priti\n",
+            "Enter Marks: 60\n",
+            "\n",
+            "Student Records\n",
+            "Aarti : 40\n",
+            "Pooja : 50\n",
+            "Priti : 60\n",
+            "Enter student name: Aarti\n",
+            "Marks = 40\n",
+            "Highest Marks Student: Priti\n",
+            "Marks: 60\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "\n",
+        "\n",
+        "class Student:\n",
+        "\n",
+        "    def __init__(self, name, roll, marks):\n",
+        "        self.name = name\n",
+        "        self.roll = roll\n",
+        "        self.marks = marks\n",
+        "\n",
+        "    def display(self):\n",
+        "        print(\"Name :\", self.name)\n",
+        "        print(\"Roll No :\", self.roll)\n",
+        "        print(\"Marks :\", self.marks)\n",
+        "\n",
+        "\n",
+        "name = input(\"Enter Name: \")\n",
+        "roll = int(input(\"Enter Roll No: \"))\n",
+        "marks = int(input(\"Enter Marks: \"))\n",
+        "\n",
+        "s1 = Student(name, roll, marks)\n",
+        "\n",
+        "print(\"\\nStudent Details\")\n",
+        "s1.display()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "VolQ4E-oZyu8",
+        "outputId": "29332015-acac-4882-e38f-994e5e84c55e"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter Name: Aarti\n",
+            "Enter Roll No: 37 \n",
+            "Enter Marks: 50\n",
+            "\n",
+            "Student Details\n",
+            "Name : Aarti\n",
+            "Roll No : 37\n",
+            "Marks : 50\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "\n",
+        "\n",
+        "students = []\n",
+        "\n",
+        "def add_student():\n",
+        "    n = int(input(\"Enter Number of Students: \"))\n",
+        "\n",
+        "    for i in range(n):\n",
+        "        roll = int(input(\"Enter Roll No: \"))\n",
+        "        name = input(\"Enter Name: \")\n",
+        "        marks = int(input(\"Enter Marks: \"))\n",
+        "\n",
+        "        students.append({\n",
+        "            \"Roll\": roll,\n",
+        "            \"Name\": name,\n",
+        "            \"Marks\": marks\n",
+        "        })\n",
+        "\n",
+        "def display():\n",
+        "    print(\"\\nStudent Records\")\n",
+        "\n",
+        "    for s in students:\n",
+        "        print(\"Roll:\", s[\"Roll\"])\n",
+        "        print(\"Name:\", s[\"Name\"])\n",
+        "        print(\"Marks:\", s[\"Marks\"])\n",
+        "        print()\n",
+        "\n",
+        "def search():\n",
+        "    r = int(input(\"Enter Roll No to Search: \"))\n",
+        "\n",
+        "    for s in students:\n",
+        "        if s[\"Roll\"] == r:\n",
+        "            print(\"Student Found\")\n",
+        "            print(\"Name:\", s[\"Name\"])\n",
+        "            print(\"Marks:\", s[\"Marks\"])\n",
+        "            return\n",
+        "\n",
+        "    print(\"Student Not Found\")\n",
+        "\n",
+        "\n",
+        "add_student()\n",
+        "display()\n",
+        "search()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "CV76037JacS5",
+        "outputId": "b18fbfbe-474b-4684-9901-720e24b2990f"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter Number of Students: 4\n",
+            "Enter Roll No: 21\n",
+            "Enter Name: Aarti\n",
+            "Enter Marks: 40\n",
+            "Enter Roll No: 22\n",
+            "Enter Name: Pooja\n",
+            "Enter Marks: 50\n",
+            "Enter Roll No: 23\n",
+            "Enter Name: Priti\n",
+            "Enter Marks: 60\n",
+            "Enter Roll No: 24\n",
+            "Enter Name: Priya\n",
+            "Enter Marks: 70\n",
+            "\n",
+            "Student Records\n",
+            "Roll: 21\n",
+            "Name: Aarti\n",
+            "Marks: 40\n",
+            "\n",
+            "Roll: 22\n",
+            "Name: Pooja\n",
+            "Marks: 50\n",
+            "\n",
+            "Roll: 23\n",
+            "Name: Priti\n",
+            "Marks: 60\n",
+            "\n",
+            "Roll: 24\n",
+            "Name: Priya\n",
+            "Marks: 70\n",
+            "\n",
+            "Enter Roll No to Search: 21\n",
+            "Student Found\n",
+            "Name: Aarti\n",
+            "Marks: 40\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "\n",
+        "\n",
+        "set1 = {1, 2, 3, 4}\n",
+        "set2 = {3, 4, 5, 6}\n",
+        "\n",
+        "print(\"Set1 =\", set1)\n",
+        "print(\"Set2 =\", set2)\n",
+        "\n",
+        "print(\"Union =\", set1.union(set2))\n",
+        "print(\"Intersection =\", set1.intersection(set2))\n",
+        "print(\"Difference =\", set1.difference(set2))\n",
+        "\n",
+        "t = (10, 20, 30)\n",
+        "\n",
+        "print(\"Tuple Elements\")\n",
+        "\n",
+        "for i in t:\n",
+        "    print(i)"
+      ],
+      "metadata": {
+        "id": "ZVSsfkjBbvnb",
+        "outputId": "b8c59047-2142-4709-ac4e-54ffc5eb4a93",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Set1 = {1, 2, 3, 4}\n",
+            "Set2 = {3, 4, 5, 6}\n",
+            "Union = {1, 2, 3, 4, 5, 6}\n",
+            "Intersection = {3, 4}\n",
+            "Difference = {1, 2}\n",
+            "Tuple Elements\n",
+            "10\n",
+            "20\n",
+            "30\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "\n",
+        "\n",
+        "square = lambda x: x * x\n",
+        "\n",
+        "num = int(input(\"Enter a Number: \"))\n",
+        "\n",
+        "print(\"Square =\", square(num))"
+      ],
+      "metadata": {
+        "id": "M26E26MmAhJf",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "1d70421e-d02a-467d-9c48-13468cf749f4"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter a Number: 3\n",
+            "Square = 9\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "\n",
+        "\n",
+        "class Employee:\n",
+        "\n",
+        "    def __init__(self, emp_id, name, details):\n",
+        "        self.emp_id = emp_id\n",
+        "        self.name = name\n",
+        "        self.details = details\n",
+        "\n",
+        "    def show_details(self):\n",
+        "        print(\"ID:\", self.emp_id)\n",
+        "        print(\"Name:\", self.name)\n",
+        "        print(\"Department:\", self.details[0])\n",
+        "        print(\"Salary:\", self.details[1])\n",
+        "        print()\n",
+        "\n",
+        "employees = {}\n",
+        "\n",
+        "for i in range(3):\n",
+        "    emp_id = input(\"Enter ID: \")\n",
+        "    name = input(\"Enter Name: \")\n",
+        "    dept = input(\"Enter Department: \")\n",
+        "    salary = int(input(\"Enter Salary: \"))\n",
+        "\n",
+        "    details = (dept, salary)\n",
+        "\n",
+        "    employees[emp_id] = Employee(emp_id, name, details)\n",
+        "\n",
+        "print(\"\\nEmployee Details\")\n",
+        "\n",
+        "for emp in employees.values():\n",
+        "    emp.show_details()"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "4KypF0rlr5vj",
+        "outputId": "2dcbc787-2467-4fee-f273-9ffea2021f6f"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter ID: 102\n",
+            "Enter Name: Aarti \n",
+            "Enter Department: Co\n",
+            "Enter Salary: 10000\n",
+            "Enter ID: 103\n",
+            "Enter Name: Pooja\n",
+            "Enter Department: Te\n",
+            "Enter Salary: 15000\n",
+            "Enter ID: 104\n",
+            "Enter Name: Priti \n",
+            "Enter Department: Me\n",
+            "Enter Salary: 16000\n",
+            "\n",
+            "Employee Details\n",
+            "ID: 102\n",
+            "Name: Aarti \n",
+            "Department: Co\n",
+            "Salary: 10000\n",
+            "\n",
+            "ID: 103\n",
+            "Name: Pooja\n",
+            "Department: Te\n",
+            "Salary: 15000\n",
+            "\n",
+            "ID: 104\n",
+            "Name: Priti \n",
+            "Department: Me\n",
+            "Salary: 16000\n",
+            "\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import math\n",
+        "\n",
+        "s = input(\"Enter a sentence: \")\n",
+        "\n",
+        "words = s.split()\n",
+        "\n",
+        "unique = set(words)\n",
+        "\n",
+        "print(\"Unique Words:\")\n",
+        "\n",
+        "for i in sorted(unique):\n",
+        "    print(i)\n",
+        "\n",
+        "count = len(unique)\n",
+        "\n",
+        "print(\"Total Unique Words =\", count)\n",
+        "print(\"Square =\", count * count)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "x7VIZUbbvWm8",
+        "outputId": "8efc8c02-60c6-4356-afaf-b282dbe7887b"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter a sentence: Welcome to python \n",
+            "Unique Words:\n",
+            "Welcome\n",
+            "python\n",
+            "to\n",
+            "Total Unique Words = 3\n",
+            "Square = 9\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import math\n",
+        "import random\n",
+        "\n",
+        "result = {}\n",
+        "\n",
+        "def add():\n",
+        "    a = int(input(\"Enter First Number: \"))\n",
+        "    b = int(input(\"Enter Second Number: \"))\n",
+        "    result[\"Addition\"] = a + b\n",
+        "\n",
+        "def sqrt():\n",
+        "    n = int(input(\"Enter Number: \"))\n",
+        "    result[\"Square Root\"] = math.sqrt(n)\n",
+        "\n",
+        "def random_no():\n",
+        "    result[\"Random Number\"] = random.randint(1, 100)\n",
+        "\n",
+        "add()\n",
+        "sqrt()\n",
+        "random_no()\n",
+        "\n",
+        "print(\"\\nResults\")\n",
+        "\n",
+        "for i in result:\n",
+        "    print(i, \":\", result[i])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "GVGk5XxUwFLh",
+        "outputId": "cb5a1bed-b1b7-4fa6-fced-4551a8c53e7c"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter First Number: 4\n",
+            "Enter Second Number: 8\n",
+            "Enter Number: 6\n",
+            "\n",
+            "Results\n",
+            "Addition : 12\n",
+            "Square Root : 2.449489742783178\n",
+            "Random Number : 6\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
